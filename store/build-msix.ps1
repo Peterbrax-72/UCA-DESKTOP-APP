@@ -14,6 +14,8 @@ foreach ($name in "MSIX_IDENTITY_NAME", "MSIX_PUBLISHER", "MSIX_PUBLISHER_DISPLA
 $identity = $env:MSIX_IDENTITY_NAME
 $publisher = $env:MSIX_PUBLISHER
 $publisherDisplay = $env:MSIX_PUBLISHER_DISPLAY
+# Must equal the app name reserved in Partner Center (Product management -> Product identity / app name)
+$appName = if ($env:MSIX_APP_NAME) { $env:MSIX_APP_NAME } else { "Universal Cataloging Assistant" }
 
 $conf = Get-Content "src-tauri/tauri.conf.json" -Raw | ConvertFrom-Json
 $semver = [string]$conf.version
@@ -58,7 +60,7 @@ $manifest = @"
          IgnorableNamespaces="uap rescap">
   <Identity Name="$identity" Publisher="$publisher" Version="$version" ProcessorArchitecture="x64" />
   <Properties>
-    <DisplayName>Universal Cataloging Assistant</DisplayName>
+    <DisplayName>$appName</DisplayName>
     <PublisherDisplayName>$publisherDisplay</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -68,7 +70,7 @@ $manifest = @"
   <Resources><Resource Language="en-us" /></Resources>
   <Applications>
     <Application Id="App" Executable="uca-desktop.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="Universal Cataloging Assistant"
+      <uap:VisualElements DisplayName="$appName"
                           Description="Library cataloguing assistant: DDC, LCSH and call numbers from real bibliographic records."
                           BackgroundColor="#1F3A5F"
                           Square150x150Logo="Assets\Square150x150Logo.png"

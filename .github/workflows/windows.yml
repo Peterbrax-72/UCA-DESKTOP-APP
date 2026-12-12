@@ -92,6 +92,7 @@ jobs:
           MSIX_IDENTITY_NAME: ${{ vars.MSIX_IDENTITY_NAME }}
           MSIX_PUBLISHER: ${{ vars.MSIX_PUBLISHER }}
           MSIX_PUBLISHER_DISPLAY: ${{ vars.MSIX_PUBLISHER_DISPLAY }}
+          MSIX_APP_NAME: ${{ vars.MSIX_APP_NAME }}
         run: ./store/build-msix.ps1
 
       - uses: actions/upload-artifact@v4
