@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Cataloging Assistant</title>
+<style>
+  :root { color-scheme: light; }
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; background: #f4f6fb; color: #1b2433;
+         font-family: "Segoe UI", system-ui, sans-serif; }
+  .box { text-align: center; max-width: 460px; padding: 24px; }
+  h1 { font: 700 22px/1.3 Georgia, serif; margin: 18px 0 6px; }
+  p { margin: 0; color: #5d6b82; line-height: 1.55; font-size: 14px; }
+  .spin { width: 42px; height: 42px; margin: 0 auto; border-radius: 50%;
+          border: 4px solid #d9e0ee; border-top-color: #1f3a5f; animation: s 0.9s linear infinite; }
+  .fail .spin { display: none; }
+  .err { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #fde7e7;
+         color: #8a2a2a; font-size: 13px; text-align: left; word-break: break-word; }
+  .fail .err { display: block; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }
+</style>
+</head>
+<body>
+<div class="box" id="box">
+  <div class="spin" aria-hidden="true"></div>
+  <h1 id="h">Starting the cataloguing engine…</h1>
+  <p id="p">This takes a few seconds the first time.</p>
+  <div class="err" id="err" role="alert"></div>
+</div>
+<script>
+  window.__ucaFail = function (message) {
+    document.getElementById("box").classList.add("fail");
+    document.getElementById("h").textContent = "The app could not start";
+    document.getElementById("p").textContent = "Close the app and open it again. If this keeps happening, reinstall it.";
+    document.getElementById("err").textContent = String(message || "Unknown error");
+  };
+</script>
+</body>
+</html>
