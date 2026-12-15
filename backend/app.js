@@ -272,6 +272,29 @@ function basisText(cls) {
     return out.join("\n") || "—";
 }
 
+/* Records found by title often lack place, pages and edition. Fetch those once, by ISBN. */
+async function enrichFromIsbn(book) {
+    if (book.__enriched) return;
+    book.__enriched = true;
+    const missing = !(book.publish_places || []).length || !book.number_of_pages;
+    const clean = (i) => String(i).replace(/[^0-9X]/gi, "").toUpperCase();
+    const isbn = (book.isbn || []).map(clean).find((i) => i.length === 13 || i.length === 10);
+    if (!missing || !isbn || (book.sources || []).includes("Local catalogue")) return;
+    try {
+        const data = await searchBooks(isbn);
+        const want = toIsbn13(isbn);
+        const hit = (data.docs || []).find((d) => (d.isbn || []).map(clean)
+            .some((i) => (i.length === 13 || i.length === 10) && toIsbn13(i) === want));
+        if (!hit) return;
+        ["publish_places", "series", "publisher"].forEach((f) => {
+            if (!(book[f] || []).length && (hit[f] || []).length) book[f] = hit[f];
+        });
+        ["number_of_pages", "edition", "subtitle", "by_statement"].forEach((f) => {
+            if (!book[f] && hit[f]) book[f] = hit[f];
+        });
+    } catch (_) { /* the card still works without these details */ }
+}
+
 async function showCatalog(book) {
     setEditing(false);
     $("approveStatus").textContent = "";
@@ -286,6 +309,8 @@ async function showCatalog(book) {
     $("confidence").textContent = "Analyzing…";
     $("catalogCards").innerHTML = "";
     $("result").scrollIntoView({ behavior: "smooth" });
+
+    await enrichFromIsbn(book);
 
     let cls;
     try {
