@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Universal Cataloging Assistant",
+  "productName": "Universal Classification Assistant",
   "version": "1.0.0",
-  "identifier": "com.pinchezmedia254.universalcatalogingassistant",
+  "identifier": "com.pinchezmedia254.universalclassificationassistant",
   "build": {
     "frontendDist": "../ui"
   },
@@ -11,7 +11,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Universal Cataloging Assistant",
+        "title": "Universal Classification Assistant",
         "width": 1280,
         "height": 860,
         "minWidth": 900,

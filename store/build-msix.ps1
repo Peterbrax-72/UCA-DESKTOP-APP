@@ -15,7 +15,7 @@ $identity = $env:MSIX_IDENTITY_NAME
 $publisher = $env:MSIX_PUBLISHER
 $publisherDisplay = $env:MSIX_PUBLISHER_DISPLAY
 # Must equal the app name reserved in Partner Center (Product management -> Product identity / app name)
-$appName = if ($env:MSIX_APP_NAME) { $env:MSIX_APP_NAME } else { "Universal Cataloging Assistant" }
+$appName = if ($env:MSIX_APP_NAME) { $env:MSIX_APP_NAME } else { "Universal Classification Assistant" }
 
 $conf = Get-Content "src-tauri/tauri.conf.json" -Raw | ConvertFrom-Json
 $semver = [string]$conf.version
@@ -92,7 +92,7 @@ $makeappx = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\make
 if (-not $makeappx) { Write-Host "::error::makeappx.exe (Windows SDK) not found on this runner."; exit 1 }
 
 New-Item -ItemType Directory -Force "out" | Out-Null
-$msix = "out/UniversalCatalogingAssistant_${version}_x64.msix"
+$msix = "out/UniversalClassificationAssistant_${version}_x64.msix"
 & $makeappx.FullName pack /d $pkg /p $msix /o
 if ($LASTEXITCODE -ne 0) { Write-Host "::error::makeappx failed"; exit 1 }
 Write-Host "Built $msix"

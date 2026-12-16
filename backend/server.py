@@ -26,7 +26,7 @@ app = Flask(__name__, static_folder=None)
 # =========================================================
 
 HEADERS = {
-    "User-Agent": "UniversalCatalogingAssistant/6.1 (educational library cataloging prototype)",
+    "User-Agent": "UniversalClassificationAssistant/6.1 (educational library cataloging prototype)",
     "Accept": "application/json",
 }
 

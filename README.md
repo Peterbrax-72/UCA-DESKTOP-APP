@@ -1,4 +1,4 @@
-# Universal Cataloging Assistant - Windows app
+# Universal Classification Assistant - Windows app
 
 A Tauri window that starts the Python backend (frozen with PyInstaller) on a private local port and
 shows the app. Needs internet only for the book lookups (Open Library, LoC, Crossref, OpenAlex, Google Books).
@@ -27,7 +27,7 @@ store/       build-msix.ps1 (Store package), bump-version.py
 version for every upload.
 
 ## Where your data lives
-Local catalogue: `%APPDATA%\com.pinchezmedia254.universalcatalogingassistant\local_catalogue.json`
+Local catalogue: `%APPDATA%\com.pinchezmedia254.universalclassificationassistant\local_catalogue.json`
 (Store version: inside the app's package data folder). Back it up to keep your records.
 
 ## Changing the cataloguing app

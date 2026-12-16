@@ -1,4 +1,4 @@
-"""Evidence-based DDC classification for the Universal Cataloging Assistant.
+"""Evidence-based DDC classification for the Universal Classification Assistant.
 
 Single source of truth for classification (the browser no longer keeps its own
 rule list).  Design goals taken from the project handover document:
